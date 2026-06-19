@@ -1,0 +1,103 @@
+
+Social platforms · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Platforms | CreatorMint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mint: '#00C896',
+                        darkBg: '#0F172A',
+                        amberAccent: '#FBBF24',
+                        lightBg: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 font-sans min-h-screen flex text-slate-900">
+    <aside class="w-64 bg-white border-r border-slate-200 p-6 flex flex-col shadow-sm">
+        <div class="flex items-center gap-2 mb-10 text-lg font-black text-slate-900">
+            <i class="fa-solid fa-seedling text-emerald-500"></i> CreatorMint
+        </div>
+        <nav class="space-y-6">
+            <div>
+                <p class="text-[10px] font-bold text-slate-400 uppercase mb-3 px-2">Core</p>
+                <a href="dashboard.html" class="flex items-center gap-3 p-3 text-slate-600 hover:bg-slate-100 rounded-xl font-bold text-xs transition"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            </div>
+            <div>
+                <p class="text-[10px] font-bold text-slate-400 uppercase mb-3 px-2">Distribution</p>
+                <a href="social-platforms.html" class="flex items-center gap-3 p-3 bg-slate-900 text-white rounded-xl font-bold text-xs shadow-lg"><i class="fa-solid fa-share-nodes text-mint"></i> Social Media Platform</a>
+            </div>
+        </nav>
+    </aside>
+ 
+    <main class="flex-grow p-10">
+        <div class="mb-8">
+            <h1 class="text-xl font-black text-slate-900">Social Media Platforms</h1>
+            <p class="text-xs text-slate-400 font-medium mt-1">Connect a platform to start counting posts toward your streak.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm text-center hover:shadow-md hover:border-slate-200 transition">
+                <i class="fa-brands fa-youtube text-4xl text-red-600 mb-4"></i>
+                <h4 class="font-bold text-sm mb-4">YouTube</h4>
+                <button onclick="logPost('YouTube', this)" class="w-full py-2.5 bg-slate-900 text-white rounded-lg text-xs font-bold hover:bg-slate-800 transition">Post Content</button>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm text-center hover:shadow-md hover:border-slate-200 transition">
+                <i class="fa-brands fa-instagram text-4xl text-pink-600 mb-4"></i>
+                <h4 class="font-bold text-sm mb-4">Instagram</h4>
+                <button onclick="logPost('Instagram', this)" class="w-full py-2.5 bg-slate-900 text-white rounded-lg text-xs font-bold hover:bg-slate-800 transition">Post Content</button>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm text-center hover:shadow-md hover:border-slate-200 transition">
+                <i class="fa-brands fa-tiktok text-4xl text-black mb-4"></i>
+                <h4 class="font-bold text-sm mb-4">TikTok</h4>
+                <button onclick="logPost('TikTok', this)" class="w-full py-2.5 bg-slate-900 text-white rounded-lg text-xs font-bold hover:bg-slate-800 transition">Post Content</button>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm text-center hover:shadow-md hover:border-slate-200 transition">
+                <i class="fa-brands fa-linkedin text-4xl text-blue-700 mb-4"></i>
+                <h4 class="font-bold text-sm mb-4">LinkedIn</h4>
+                <button onclick="logPost('LinkedIn', this)" class="w-full py-2.5 bg-slate-900 text-white rounded-lg text-xs font-bold hover:bg-slate-800 transition">Post Content</button>
+            </div>
+        </div>
+    </main>
+ 
+    <script>
+        // Self-contained streak logic (no external js/streak-logic.js dependency)
+        function logPost(platform, btn) {
+            const original = btn.innerText;
+            btn.disabled = true;
+            btn.innerText = 'Posting...';
+ 
+            setTimeout(() => {
+                const totalPosts = parseInt(localStorage.getItem('totalPosts') || '0') + 1;
+                const currentStreak = parseInt(localStorage.getItem('currentStreak') || '0') + 1;
+                localStorage.setItem('totalPosts', totalPosts);
+                localStorage.setItem('currentStreak', currentStreak);
+ 
+                btn.innerText = 'Posted ✓';
+                btn.classList.remove('bg-slate-900', 'hover:bg-slate-800');
+                btn.classList.add('bg-mint');
+ 
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerText = original;
+                    btn.classList.remove('bg-mint');
+                    btn.classList.add('bg-slate-900', 'hover:bg-slate-800');
+                }, 1200);
+            }, 800);
+        }
+    </script>
+</body>
+</html>

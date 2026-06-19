@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Enterprise Suite | CreatorMint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mint: '#00C896',
+                        darkBg: '#0F172A',
+                        amberAccent: '#FBBF24',
+                        lightBg: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2 family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .sidebar-link.active {
+            background-color: #0F172A;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-lightBg text-darkBg font-sans antialiased min-h-screen flex">
+
+    <!-- ENTERPRISE SIDEBAR ARCHITECTURE -->
+    <aside class="w-64 bg-white border-r border-slate-200/80 flex flex-col justify-between fixed h-full z-30">
+        <div class="p-6">
+            <a href="index.html" class="flex items-center gap-2 mb-8">
+                <div class="h-8 w-8 rounded-lg bg-gradient-to-tr from-darkBg to-mint flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-seedling text-white text-sm"></i>
+                </div>
+                <span class="text-lg font-extrabold tracking-tight text-darkBg">Creator<span class="text-mint">Mint</span> Enterprise</span>
+            </a>
+
+            <nav class="space-y-1">
+                <button onclick="switchTab('brand-main-view', this)" class="sidebar-link active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-500 hover:text-darkBg hover:bg-slate-50 transition">
+                    <i class="fa-solid fa-chart-line text-base"></i> Dashboard
+                </button>
+                <button onclick="switchTab('discovery-view', this)" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-500 hover:text-darkBg hover:bg-slate-50 transition">
+                    <i class="fa-solid fa-magnifying-glass text-base"></i> Creator Discovery
+                </button>
+                <button onclick="switchTab('campaign-view', this)" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-500 hover:text-darkBg hover:bg-slate-50 transition">
+                    <i class="fa-solid fa-layer-group text-base"></i> Campaigns
+                </button>
+                <button onclick="switchTab('messages-view', this)" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-500 hover:text-darkBg hover:bg-slate-50 transition relative">
+                    <i class="fa-solid fa-comment-dots text-base"></i> Messages
+                    <span class="absolute right-4 w-2 h-2 bg-mint rounded-full"></span>
+                </button>
+                <button onclick="switchTab('licensing-view', this)" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-500 hover:text-darkBg hover:bg-slate-50 transition">
+                    <i class="fa-solid fa-file-shield text-base"></i> Licensing Market
+                </button>
+                <button onclick="alert('Enterprise Account configurations synchronized.')" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-500 hover:text-darkBg hover:bg-slate-50 transition">
+                    <i class="fa-solid fa-sliders text-base"></i> Settings
+                </button>
+            </nav>
+        </div>
+
+        <div class="p-4 border-t border-slate-100 bg-slate-50/50">
+            <!-- Dedicated Account Manager Block for Premium Brands -->
+            <div class="p-3 bg-white rounded-xl border border-slate-200/60 shadow-sm flex items-center gap-2.5 mb-3">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=128&auto=format&fit=crop" class="w-8 h-8 rounded-lg object-cover" alt="Manager">
+                <div>
+                    <div class="text-[10px] font-black uppercase text-mint tracking-wider">Dedicated Manager</div>
+                    <div class="text-xs font-bold text-darkBg">Sarah Jenkins</div>
+                </div>
+            </div>
+            <a href="auth.html" class="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold text-rose-500 hover:bg-rose-50 transition">
+                <i class="fa-solid fa-power-off"></i> Terminate Session
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN INTERFACE DISPLAY ARCHITECTURE -->
+    <main class="ml-64 flex-grow p-8 min-h-screen">
+        
+        <!-- Header Identity Strip -->
+        <header class="flex items-center justify-between mb-8 pb-4 border-b border-slate-200/60">
+            <div>
+                <h1 class="text-2xl font-black tracking-tight text-darkBg">Brand Campaign Control Console</h1>
+                <p class="text-xs text-slate-400 mt-0.5">Acme Corporation Premium Hub Pipeline.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-xs font-mono font-bold bg-slate-100 text-slate-600 px-3 py-1.5 rounded-lg border border-slate-200"><i class="fa-solid fa-building-shield mr-1 text-darkBg"></i> ENTERPRISE SECURE</span>
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=128&auto=format&fit=crop" class="w-9 h-9 rounded-xl object-cover border border-slate-200" alt="Brand Logo">
+            </div>
+        </header>
+
+        <!-- VIEW CONTAINER 1: MAIN CONSOLE DASHBOARD -->
+        <div id="brand-main-view" class="view-panel space-y-8 animate-fade-in">
+            <!-- Analytics Telemetry Quick Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+                <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+                    <span class="text-[10px] uppercase font-black text-slate-400">Total Campaign Budget Allocation</span>
+                    <div class="text-2xl font-black text-darkBg mt-1">$45,000</div>
+                    <span class="text-[9px] font-bold text-mint"><i class="fa-solid fa-circle shadow-sm mr-1"></i> Active Funding</span>
+                </div>
+                <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+                    <span class="text-[10px] uppercase font-black text-slate-400">Aggregated Campaign ROI</span>
+                    <div class="text-2xl font-black text-mint mt-1">342%</div>
+                    <span class="text-[9px] font-bold text-mint"><i class="fa-solid fa-arrow-trend-up"></i> +14.2% vs Last Quarter</span>
+                </div>
+                <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+                    <span class="text-[10px] uppercase font-black text-slate-400">Activated Network Creators</span>
+                    <div class="text-2xl font-black text-darkBg mt-1">14 <span class="text-xs text-slate-400 font-medium">Active</span></div>
+                    <span class="text-[9px] font-bold text-slate-400">92% Engagement Rate Minimum</span>
+                </div>
+                <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+                    <span class="text-[10px] uppercase font-black text-slate-400">Content Deliverables Logged</span>
+                    <div class="text-2xl font-black text-darkBg mt-1">42 / 50</div>
+                    <span class="text-[9px] font-bold text-amberAccent"><i class="fa-solid fa-clock-three"></i> 8 Pending Audits</span>
+                </div>
+            </div>
+
+            <!-- Double Column Layout for Dashboard View -->
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Left Block: Active Campaigns Overview -->
+                <div class="lg:col-span-2 bg-white rounded-3xl border border-slate-200 p-6 space-y-4">
+                    <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                        <h3 class="font-black text-base">Active Performance Matrix</h3>
+                        <button onclick="switchTab('campaign-view', document.querySelector('[onclick*=\'campaign-view\']'))" class="text-xs font-bold text-mint hover:underline">Manage Pipelines</button>
+                    </div>
+                    <!-- Performance Mock List -->
+                    <div class="space-y-3">
+                        <div class="p-4 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-between">
+                            <div>
+                                <h4 class="text-xs font-black text-darkBg">Q3 Velocity Tech Push</h4>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Budget: $25,000 | Deliverable: YouTube Shorts Ingestion Loop</p>
+                            </div>
+                            <span class="text-xs font-mono font-bold text-mint bg-mint/5 px-2 py-1 rounded border border-mint/20">84% Reach Hit</span>
+                        </div>
+                        <div class="p-4 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-between">
+                            <div>
+                                <h4 class="text-xs font-black text-darkBg">Ecosystem Core Launch Wave</h4>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Budget: $20,000 | Deliverable: Instagram Reels Matrix Set</p>
+                            </div>
+                            <span class="text-xs font-mono font-bold text-amberAccent bg-amber-50 px-2 py-1 rounded border border-amber-200/60">Mid-Flight Ingestion</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Block: High-Velocity Feed Quick Hits -->
+                <div class="bg-darkBg text-white p-6 rounded-3xl shadow-xl flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider font-black text-mint">Enterprise Insight Engine</span>
+                        <h3 class="text-lg font-extrabold text-white mt-1">Creator Consistency Verification</h3>
+                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Unlike traditional legacy platforms, CreatorMint anchors commercial allocations to actual posting cadences. Risk profiles are automatically minimized via creator tree-level requirements thresholds.</p>
+                    </div>
+                    <button onclick="switchTab('discovery-view', document.querySelector('[onclick*=\'discovery-view\']'))" class="w-full mt-6 py-3 bg-mint hover:bg-emerald-500 text-white font-bold text-xs rounded-xl tracking-wide transition shadow-lg shadow-mint/10">Launch Global Ingestion Pipeline</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW CONTAINER 2: CREATOR DISCOVERY HUB (LinkedIn + Marketplace UI) -->
+        <div id="discovery-view" class="view-panel hidden space-y-6 animate-fade-in">
+            <!-- Analytical Filters Panel Block -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+                <div>
+                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">Niche Category</label>
+                    <select class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold outline-none"><option>Tech & Engineering</option><option>Lifestyle & Fashion</option></select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">Followers Ceiling</label>
+                    <select class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold outline-none"><option>50k - 250k</option><option>250k+</option></select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">Creator Score Min</label>
+                    <input type="number" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold outline-none" value="700">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">Streak Buffer</label>
+                    <select class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold outline-none"><option>15+ Days Run</option><option>30+ Days Run</option></select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">Tree Level Index</label>
+                    <select class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold outline-none"><option>Young Tree +</option><option>Golden Tree</option></select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-black text-slate-400 uppercase tracking-wider mb-1">Engagement Rate</label>
+                    <select class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold outline-none"><option>5% - 10%</option><option>10%+</option></select>
+                </div>
+                <div class="flex items-end">
+                    <button class="w-full py-2 bg-darkBg text-white text-xs font-bold rounded-lg hover:bg-slate-800 transition">Filter Nodes</button>
+                </div>
+            </div>
+
+            <!-- Creator Cards Grid Framework Mapping -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Creator Card 1 -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4 relative overflow-hidden flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop" class="w-12 h-12 rounded-xl object-cover ring-2 ring-mint/10" alt="Creator">
+                            <div>
+                                <h4 class="font-black text-sm text-darkBg">Alex Rivers</h4>
+                                <span class="text-[10px] bg-emerald-50 text-mint font-bold px-2 py-0.5 rounded border border-mint/20">Young Tree Level</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-center py-2 bg-slate-50 rounded-xl border border-slate-100">
+                            <div><div class="text-[10px] text-slate-400 font-bold uppercase">Creator Score</div><div class="text-sm font-black text-darkBg">782</div></div>
+                            <div><div class="text-[10px] text-slate-400 font-bold uppercase">Posting Streak</div><div class="text-sm font-black text-orange-600"><i class="fa-solid fa-fire text-xs"></i> 18 Days</div></div>
+                        </div>
+                        <div class="flex justify-between text-xs px-1 text-slate-500 font-medium"><span>Followers: 142k</span><span>Engagement: 6.84%</span></div>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex gap-2">
+                        <button onclick="openDirectMessage('Alex Rivers')" class="w-1/2 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">Message</button>
+                        <button onclick="inviteToCampaign('Alex Rivers')" class="w-1/2 py-2 bg-mint hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition shadow-sm">Invite Core</button>
+                    </div>
+                </div>
+
+                <!-- Creator Card 2 -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4 relative overflow-hidden flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=256&auto=format&fit=crop" class="w-12 h-12 rounded-xl object-cover ring-2 ring-darkBg/10" alt="Creator">
+                            <div>
+                                <h4 class="font-black text-sm text-darkBg">Marcus Chen</h4>
+                                <span class="text-[10px] bg-amber-50 text-amber-600 font-bold px-2 py-0.5 rounded border border-amber-200">Golden Tree Level</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-center py-2 bg-slate-50 rounded-xl border border-slate-100">
+                            <div><div class="text-[10px] text-slate-400 font-bold uppercase">Creator Score</div><div class="text-sm font-black text-darkBg">845</div></div>
+                            <div><div class="text-[10px] text-slate-400 font-bold uppercase">Posting Streak</div><div class="text-sm font-black text-orange-600"><i class="fa-solid fa-fire text-xs"></i> 42 Days</div></div>
+                        </div>
+                        <div class="flex justify-between text-xs px-1 text-slate-500 font-medium"><span>Followers: 310k</span><span>Engagement: 8.12%</span></div>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex gap-2">
+                        <button onclick="openDirectMessage('Marcus Chen')" class="w-1/2 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">Message</button>
+                        <button onclick="inviteToCampaign('Marcus Chen')" class="w-1/2 py-2 bg-mint hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition shadow-sm">Invite Core</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW CONTAINER 3: CAMPAIGN BUILDER TERMINAL -->
+        <div id="campaign-view" class="view-panel hidden max-w-2xl bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6 animate-fade-in">
+            <div>
+                <h2 class="text-xl font-black text-darkBg">Initialize New Verification Campaign</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Deploy structural parameter configurations natively onto targeted ecosystem distribution layers.</p>
+            </div>
+            <form onsubmit="event.preventDefault(); alert('Enterprise Campaign Core Deployed Successfully into Execution Engine.'); shadow-sm" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] font-black text-slate-400 uppercase mb-1.5">Campaign Name Profile</label>
+                        <input type="text" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-darkBg" placeholder="e.g. Q4 Growth Sprint">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-slate-400 uppercase mb-1.5">Financial Allocation Budget ($)</label>
+                        <input type="number" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-darkBg" placeholder="e.g. 15000">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-black text-slate-400 uppercase mb-1.5">Deliverable Specifications Manifest</label>
+                    <textarea required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-darkBg h-20" placeholder="Describe asset length, hook structures, channel deployment pipelines..."></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] font-black text-slate-400 uppercase mb-1.5">Execution Timeline Deadline</label>
+                        <input type="date" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-darkBg">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-slate-400 uppercase mb-1.5">Target Minimum Tree Level</label>
+                        <select class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-darkBg"><option>Young Tree</option><option>Mature Tree</option><option>Golden Tree</option></select>
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-3 bg-darkBg text-white font-bold text-xs rounded-xl tracking-wider uppercase hover:bg-slate-800 transition shadow-md">Deploy Campaign Infrastructure Loop</button>
+            </form>
+        </div>
+
+        <!-- VIEW CONTAINER 4: MESSAGING INTERFACE PLATFORM -->
+        <div id="messages-view" class="view-panel hidden bg-white rounded-3xl border border-slate-200 shadow-sm min-h-[500px] grid md:grid-cols-3 overflow-hidden animate-fade-in">
+            <!-- Left Side Chat Roster Link Lists -->
+            <div class="border-r border-slate-200 p-4 space-y-2">
+                <div class="text-[10px] font-black uppercase text-slate-400 tracking-wider mb-2 px-2">Active Communication Channels</div>
+                <div class="p-3 bg-slate-50 border border-slate-100 rounded-xl flex items-center gap-2.5 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop" class="w-8 h-8 rounded-lg object-cover" alt="User">
+                    <div><div class="text-xs font-black text-darkBg" id="active-chat-name">Alex Rivers</div><p class="text-[9px] text-mint font-bold">Draft Asset Ready for Review</p></div>
+                </div>
+            </div>
+            <!-- Right Chat Frame Display Console -->
+            <div class="md:col-span-2 flex flex-col justify-between h-full min-h-[500px]">
+                <div class="p-4 border-b border-slate-100 bg-slate-50/50 font-black text-sm text-darkBg flex items-center gap-2">
+                    <i class="fa-solid fa-circle text-mint text-[8px]"></i> Chat Node: <span id="chat-header-title">Alex Rivers</span>
+                </div>
+                <div class="p-6 space-y-4 flex-grow overflow-y-auto text-xs">
+                    <div class="bg-slate-100 p-3.5 rounded-2xl rounded-tl-none max-w-xs text-slate-700">Hey team! I just updated my Creator Mint profile. My posting streak is now at 18 Days. Let me know if the parameters align for the upcoming tech push!</div>
+                    <div class="bg-darkBg text-white p-3.5 rounded-2xl rounded-tr-none max-w-xs ml-auto">Excellent confirmation, Alex. We've verified your Young Tree status registry logs. Sending over the campaign parameters node now.</div>
+                </div>
+                <div class="p-4 border-t border-slate-100 flex gap-2">
+                    <input type="text" class="flex-grow p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-mint" placeholder="Transmit secure response packet...">
+                    <button onclick="alert('Message packet pushed to transmission queue.')" class="px-5 bg-darkBg text-white rounded-xl text-xs font-bold hover:bg-slate-800 transition"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW CONTAINER 5: LICENSING ASSET MARKETPLACE (Fiverr Style UI) -->
+        <div id="licensing-view" class="view-panel hidden space-y-6 animate-fade-in">
+            <div>
+                <h2 class="text-lg font-extrabold text-darkBg">Ecosystem Asset Registry Marketplace</h2>
+                <p class="text-xs text-slate-400">Instantly acquire distribution license rights blocks for validated creative assets.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Asset Card 1 -->
+                <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col justify-between">
+                    <div class="p-5 space-y-3">
+                        <div class="w-full h-36 bg-slate-100 rounded-xl relative overflow-hidden"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover" alt="Asset preview"></div>
+                        <h3 class="font-black text-sm text-darkBg">Cyberpunk Workspace Kinetic B-Roll Pack</h3>
+                        <p class="text-xs text-slate-400">Cinematic 4K loops compiled natively by Level 4 verified creators.</p>
+                    </div>
+                    <div class="px-5 py-4 bg-slate-50 border-t border-slate-100 space-y-3">
+                        <div>
+                            <label class="block text-[9px] font-black text-slate-400 uppercase mb-1">Select Licensing Tier</label>
+                            <select class="w-full p-1.5 bg-white border border-slate-200 rounded text-xs outline-none font-bold"><option>Personal Use License — $45</option><option>Commercial Rights Block — $120</option><option>Exclusive Core Ownership — $450</option></select>
+                        </div>
+                        <button onclick="alert('License purchase workflow initialized within operational sub-layers.')" class="w-full py-2 bg-mint hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition shadow-sm">Secure Asset License</button>
+                    </div>
+                </div>
+
+                <!-- Asset Card 2 -->
+                <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col justify-between">
+                    <div class="p-5 space-y-3">
+                        <div class="w-full h-36 bg-slate-100 rounded-xl relative overflow-hidden"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover" alt="Asset preview"></div>
+                        <h3 class="font-black text-sm text-darkBg">Lo-Fi Coding Cadence Custom Soundscape</h3>
+                        <p class="text-xs text-slate-400">High-retention tracking background scoring tracks cleared for multi-platform distribution channels.</p>
+                    </div>
+                    <div class="px-5 py-4 bg-slate-50 border-t border-slate-100 space-y-3">
+                        <div>
+                            <label class="block text-[9px] font-black text-slate-400 uppercase mb-1">Select Licensing Tier</label>
+                            <select class="w-full p-1.5 bg-white border border-slate-200 rounded text-xs outline-none font-bold"><option>Commercial Rights Block — $85</option><option>Exclusive Core Ownership — $300</option></select>
+                        </div>
+                        <button onclick="alert('License purchase workflow initialized within operational sub-layers.')" class="w-full py-2 bg-mint hover:bg-emerald-500 text-white text-xs font-bold rounded-xl transition shadow-sm">Secure Asset License</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- CORE PANEL TAB NAVIGATION ENGINE -->
+    <script>
+        function switchTab(viewId, element) {
+            document.querySelectorAll('.view-panel').forEach(panel => panel.classList.add('hidden'));
+            document.querySelectorAll('.sidebar-link').forEach(link => link.classList.remove('active'));
+            
+            document.getElementById(viewId).classList.remove('hidden');
+            element.classList.add('active');
+        }
+
+        function openDirectMessage(name) {
+            switchTab('messages-view', document.querySelector('[onclick*=\'messages-view\']'));
+            document.getElementById('chat-header-title').innerText = name;
+            document.getElementById('active-chat-name').innerText = name;
+        }
+
+        function inviteToCampaign(name) {
+            alert(`Campaign invite deployment contract sent directly to ${name}'s system terminal folder.`);
+        }
+    </script>
+
+    <!-- CSS Animation Injections -->
+    <style>
+        .animate-fade-in {
+            animation: panelFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes panelFadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</body>
+</html>

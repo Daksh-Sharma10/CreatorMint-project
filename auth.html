@@ -1,0 +1,384 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gateway Portal | CreatorMint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mint: '#00C896',
+                        darkBg: '#0F172A',
+                        amberAccent: '#FBBF24',
+                        lightBg: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            background-image: radial-gradient(#00c8960d 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+        .role-btn-active {
+            border-color: #00C896 !important;
+            background-color: rgba(0, 200, 150, 0.04) !important;
+            color: #0F172A !important;
+            box-shadow: 0 4px 20px -2px rgba(0, 200, 150, 0.12);
+        }
+    </style>
+</head>
+<body class="bg-lightBg text-darkBg font-sans antialiased min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+
+    <div class="bg-white p-8 rounded-[32px] border border-slate-200/80 shadow-2xl max-w-md w-full space-y-7 relative z-10">
+        
+        <div class="text-center space-y-2">
+            <div class="inline-flex h-12 w-12 rounded-2xl bg-gradient-to-tr from-darkBg to-mint items-center justify-center shadow-lg shadow-mint/10 mb-1">
+                <i class="fa-solid fa-seedling text-white text-lg"></i>
+            </div>
+            <h2 class="text-2xl font-black text-darkBg tracking-tight">Ecosystem Gateway</h2>
+            <p class="text-xs text-slate-400 font-medium">Select your primary role vector to instantiate verification.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4" id="role-matrix-container">
+            <button onclick="changeActiveRoleTrack('creator', this)" id="init-active-role" class="role-btn-active p-4 border border-slate-200/80 bg-white rounded-2xl text-xs font-black text-slate-400 hover:text-darkBg hover:bg-slate-50/50 transition-all duration-200 flex flex-col items-center gap-2.5">
+                <i class="fa-solid fa-wand-magic-sparkles text-mint text-lg"></i>
+                Digital Creator
+            </button>
+            <button onclick="changeActiveRoleTrack('brand', this)" class="p-4 border border-slate-200/80 bg-white rounded-2xl text-xs font-bold text-slate-400 hover:text-darkBg hover:bg-slate-50/50 transition-all duration-200 flex flex-col items-center gap-2.5">
+                <i class="fa-solid fa-building-shield text-slate-300 text-lg"></i>
+                Enterprise Brand
+            </button>
+        </div>
+
+        <div class="relative flex py-1 items-center">
+            <div class="flex-grow border-t border-slate-100"></div>
+            <span class="flex-shrink mx-4 text-slate-400 text-[9px] font-black uppercase tracking-widest">Unified Registration</span>
+            <div class="flex-grow border-t border-slate-100"></div>
+        </div>
+
+        <div class="space-y-4">
+            <button onclick="openGoogleIdentityPopup()" class="w-full flex items-center justify-center gap-3 py-4 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 rounded-2xl transition-all duration-200 shadow-sm cursor-pointer font-black text-xs text-slate-700 tracking-wide">
+                <svg class="w-4 h-4" viewBox="0 0 24 24">
+                    <path fill="#EA4335" d="M12.24 10.285V14.4h6.887c-.275 1.565-1.88 4.604-6.887 4.604-4.33 0-7.866-3.577-7.866-8s3.536-8 7.866-8c2.46 0 4.105 1.025 5.047 1.926l3.257-3.133C18.42 1.411 15.62 0 12.24 0 5.58 0 0 5.37 0 12s5.58 12 12.24 12c6.96 0 11.57-4.811 11.57-11.743 0-.79-.085-1.398-.188-1.972H12.24z"/>
+                </svg>
+                Continue with Google
+            </button>
+
+            <div class="space-y-1">
+                <label class="text-[10px] uppercase font-black tracking-wider text-slate-400">Node Identifier</label>
+                <input type="text" id="node-email-input" placeholder="Enter custom account key address..." class="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3 text-xs text-slate-700 placeholder-slate-300 focus:outline-none focus:border-mint transition-all">
+            </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 text-center">
+            <p class="text-[10px] text-slate-400/80 leading-relaxed px-2">
+                Authentication verification connects to client profile nodes. Session variables saved securely within client-side localStorage environments.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let selectedRoleContext = 'creator';
+
+        function changeActiveRoleTrack(role, element) {
+            selectedRoleContext = role;
+            const buttonCluster = document.getElementById('role-matrix-container').getElementsByTagName('button');
+            for (let target of buttonCluster) {
+                target.className = "p-4 border border-slate-200/80 bg-white rounded-2xl text-xs font-bold text-slate-400 hover:text-darkBg hover:bg-slate-50/50 transition-all duration-200 flex flex-col items-center gap-2.5";
+                const iconElement = target.querySelector('i');
+                if (iconElement) {
+                    iconElement.className = iconElement.className.replace('text-mint', 'text-slate-300');
+                }
+            }
+            element.className = "role-btn-active p-4 border border-slate-200/80 bg-white rounded-2xl text-xs font-black text-slate-400 hover:text-darkBg hover:bg-slate-50/50 transition-all duration-200 flex flex-col items-center gap-2.5";
+            const activeIcon = element.querySelector('i');
+            if (activeIcon) {
+                activeIcon.classList.remove('text-slate-300');
+                activeIcon.classList.add('text-mint');
+            }
+        }
+
+        // OPENS A GENUINE SEPARATE WINDOW POPUP THAT LOOKS LIKE GOOGLE
+        function openGoogleIdentityPopup() {
+            const width = 450;
+            const height = 550;
+            const left = (screen.width / 2) - (width / 2);
+            const top = (screen.height / 2) - (height / 2);
+            
+            // Create a completely separate browser popup window
+            const authWindow = window.open("", "GoogleSignIn", `width=${width},height=${height},top=${top},left=${left},scrollbars=no,resizable=no`);
+            
+            // Inject beautiful Google UI directly inside that separate popup window!
+            authWindow.document.write(`
+                <html>
+                <head>
+                    <title>Sign in - Google Accounts</title>
+                    <script src="https://cdn.tailwindcss.com"><\/script>
+                    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+                    <style>body { font-family: 'Roboto', sans-serif; }</style>
+                </head>
+                <body class="bg-white p-6 flex flex-col justify-between h-full">
+                    <div class="w-full text-center space-y-4 mt-4">
+                        <div class="flex justify-center">
+                            <svg class="w-8 h-8" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.53-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-8.82z"/>
+                                <path fill="#34A853" d="M12 24c3.24 0 5.97-1.08 7.96-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.08 1.16-3.13 0-5.78-2.11-6.73-4.96H1.21v3.15C3.18 21.88 7.31 24 12 24z"/>
+                                <path fill="#FBBC05" d="M5.27 14.24A7.18 7.18 0 0 1 5 12c0-.79.13-1.57.38-2.34V6.51H1.21A11.94 11.94 0 0 0 0 12c0 1.92.45 3.74 1.21 5.39l4.06-3.15z"/>
+                                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.18 2.12 1.21 5.39l4.06 3.15c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                            </svg>
+                        </div>
+                        <h1 class="text-xl font-normal text-[#202124]">Choose an account</h1>
+                        <p class="text-sm text-[#5f6368]">to continue to <span class="text-emerald-500 font-medium">creatormint.io</span></p>
+                        
+                        <div class="space-y-2 pt-4">
+                            <div onclick="window.opener.completeAuth('your.main.id@gmail.com'); window.close();" class="flex items-center gap-3 p-3 border-b border-gray-100 hover:bg-gray-50 cursor-pointer transition-all">
+                                <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-sm font-medium">U</div>
+                                <div class="text-left">
+                                    <div class="text-sm font-medium text-gray-700">Your Personal Account</div>
+                                    <div class="text-xs text-gray-500">your.main.id@gmail.com</div>
+                                </div>
+                            </div>
+                            <div onclick="window.opener.completeAuth('nsut.student.dev@gmail.com'); window.close();" class="flex items-center gap-3 p-3 border-b border-gray-100 hover:bg-gray-50 cursor-pointer transition-all">
+                                <div class="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-white text-sm font-medium">N</div>
+                                <div class="text-left">
+                                    <div class="text-sm font-medium text-gray-700">NSUT Student Portal</div>
+                                    <div class="text-xs text-gray-500">nsut.student.dev@gmail.com</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-xs text-gray-500 text-center pb-2">
+                        To continue, Google will share your name, email address, and profile picture with CreatorMint.
+                    </div>
+                </body>
+                </html>
+            `);
+        }
+
+        // Parent window authentication handler function called by the popup window
+        function completeAuth(selectedEmail) {
+            console.log("Successfully intercepted authenticated address token: " + selectedEmail);
+            
+            // Populate input box visually for presentation validation feedback
+            document.getElementById('node-email-input').value = selectedEmail;
+
+            setTimeout(() => {
+                if (selectedRoleContext === 'brand') {
+                    window.location.href = 'brand-dashboard.html';
+                } else {
+                    window.location.href = 'dashboard.html';
+                }
+            }, 600);
+        }
+    </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | CreatorMint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mint: '#00C896',
+                        darkBg: '#0F172A',
+                        amberAccent: '#FBBF24',
+                        lightBg: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #F8FAFC;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(0,200,150,0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(251,191,36,0.07) 0%, transparent 40%),
+                radial-gradient(#00c8960d 1.5px, transparent 1.5px);
+            background-size: auto, auto, 24px 24px;
+        }
+        .role-btn-active {
+            border-color: #00C896 !important;
+            background-color: rgba(0, 200, 150, 0.05) !important;
+            color: #0F172A !important;
+            box-shadow: 0 4px 20px -2px rgba(0, 200, 150, 0.15);
+        }
+        .branch-line {
+            stroke: #00C896;
+            stroke-width: 1.5;
+            opacity: 0.12;
+        }
+        @keyframes float-in {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .float-in { animation: float-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    </style>
+</head>
+<body class="bg-lightBg text-darkBg font-sans antialiased min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+
+    <!-- Decorative organic branch motif, faint, behind the card -->
+    <svg class="absolute -left-24 -top-24 w-[420px] h-[420px] pointer-events-none hidden md:block" viewBox="0 0 400 400" fill="none">
+        <path class="branch-line" d="M40 360 C 60 280, 50 200, 120 140 C 160 105, 220 110, 260 70" stroke-linecap="round"/>
+        <path class="branch-line" d="M120 140 C 90 120, 70 90, 80 50" stroke-linecap="round"/>
+        <path class="branch-line" d="M180 122 C 175 95, 190 75, 220 65" stroke-linecap="round"/>
+        <circle cx="260" cy="70" r="4" fill="#00C896" opacity="0.25"/>
+        <circle cx="80" cy="50" r="3" fill="#FBBF24" opacity="0.3"/>
+    </svg>
+    <svg class="absolute -right-24 -bottom-24 w-[420px] h-[420px] pointer-events-none hidden md:block" viewBox="0 0 400 400" fill="none">
+        <path class="branch-line" d="M360 40 C 340 120, 350 200, 280 260 C 240 295, 180 290, 140 330" stroke-linecap="round"/>
+        <path class="branch-line" d="M280 260 C 310 280, 330 310, 320 350" stroke-linecap="round"/>
+        <circle cx="140" cy="330" r="4" fill="#00C896" opacity="0.25"/>
+    </svg>
+
+    <div class="float-in bg-white p-8 sm:p-9 rounded-[32px] border border-slate-200/80 shadow-2xl shadow-slate-900/5 max-w-md w-full space-y-7 relative z-10">
+
+        <div class="text-center space-y-2.5">
+            <div class="inline-flex h-12 w-12 rounded-2xl bg-gradient-to-tr from-darkBg to-mint items-center justify-center shadow-lg shadow-mint/20 mb-1">
+                <i class="fa-solid fa-seedling text-white text-lg"></i>
+            </div>
+            <h2 class="text-2xl font-black text-darkBg tracking-tight">Welcome to CreatorMint</h2>
+            <p class="text-xs text-slate-400 font-medium">Sign in to keep your streak alive.</p>
+        </div>
+
+        <div>
+            <p class="text-[10px] uppercase font-black tracking-wider text-slate-400 mb-2.5 px-1">I'm joining as a</p>
+            <div class="grid grid-cols-2 gap-3" id="role-matrix-container">
+                <button type="button" onclick="setRole('creator', this)" id="init-active-role" class="role-btn-active p-4 border border-slate-200/80 bg-white rounded-2xl text-xs font-black text-slate-400 hover:text-darkBg hover:bg-slate-50/50 transition-all duration-200 flex flex-col items-center gap-2.5">
+                    <i class="fa-solid fa-wand-magic-sparkles text-mint text-lg"></i>
+                    Creator
+                </button>
+                <button type="button" onclick="setRole('brand', this)" class="p-4 border border-slate-200/80 bg-white rounded-2xl text-xs font-bold text-slate-400 hover:text-darkBg hover:bg-slate-50/50 transition-all duration-200 flex flex-col items-center gap-2.5">
+                    <i class="fa-solid fa-building-shield text-slate-300 text-lg"></i>
+                    Brand
+                </button>
+            </div>
+        </div>
+
+        <form id="auth-form" class="space-y-3.5" onsubmit="handleAuthSubmit(event)">
+            <div class="space-y-1">
+                <label class="text-[10px] uppercase font-black tracking-wider text-slate-400 px-1">Email</label>
+                <input type="email" id="auth-email" required placeholder="you@example.com" class="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3.5 text-sm text-slate-700 placeholder-slate-300 focus:outline-none focus:border-mint focus:ring-2 focus:ring-mint/10 transition-all">
+            </div>
+            <div class="space-y-1">
+                <label class="text-[10px] uppercase font-black tracking-wider text-slate-400 px-1">Password</label>
+                <input type="password" id="auth-password" required minlength="6" placeholder="••••••••" class="w-full h-11 bg-slate-50 border border-slate-200 rounded-xl px-3.5 text-sm text-slate-700 placeholder-slate-300 focus:outline-none focus:border-mint focus:ring-2 focus:ring-mint/10 transition-all">
+            </div>
+            <p id="auth-error" class="hidden text-[11px] font-bold text-rose-500 px-1"></p>
+            <button type="submit" class="w-full h-12 bg-darkBg hover:bg-slate-800 text-white font-bold text-sm rounded-xl transition-all shadow-lg shadow-slate-900/10 tracking-tight">
+                Continue
+            </button>
+        </form>
+
+        <div class="relative flex py-0.5 items-center">
+            <div class="flex-grow border-t border-slate-100"></div>
+            <span class="flex-shrink mx-4 text-slate-400 text-[9px] font-black uppercase tracking-widest">Or</span>
+            <div class="flex-grow border-t border-slate-100"></div>
+        </div>
+
+        <button type="button" onclick="handleGoogleAuth()" class="w-full flex items-center justify-center gap-3 py-3.5 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 rounded-2xl transition-all duration-200 shadow-sm cursor-pointer font-black text-xs text-slate-700 tracking-wide">
+            <svg class="w-4 h-4" viewBox="0 0 24 24">
+                <path fill="#EA4335" d="M12.24 10.285V14.4h6.887c-.275 1.565-1.88 4.604-6.887 4.604-4.33 0-7.866-3.577-7.866-8s3.536-8 7.866-8c2.46 0 4.105 1.025 5.047 1.926l3.257-3.133C18.42 1.411 15.62 0 12.24 0 5.58 0 0 5.37 0 12s5.58 12 12.24 12c6.96 0 11.57-4.811 11.57-11.743 0-.79-.085-1.398-.188-1.972H12.24z"/>
+            </svg>
+            Continue with Google
+        </button>
+
+        <p class="text-center text-[11px] text-slate-400 font-medium">
+            New here? Just enter an email and password above — your account is created automatically.
+        </p>
+
+        <div class="pt-1 border-t border-slate-100 text-center">
+            <p class="text-[10px] text-slate-400/80 leading-relaxed px-2 pt-3">
+                This is a prototype build. Sessions are stored locally in your browser and are not connected to a real Google account.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let selectedRoleContext = 'creator';
+
+        function setRole(role, element) {
+            selectedRoleContext = role;
+            const buttonCluster = document.getElementById('role-matrix-container').getElementsByTagName('button');
+            for (let target of buttonCluster) {
+                target.className = "p-4 border border-slate-200/80 bg-white rounded-2xl text-xs font-bold text-slate-400 hover:text-darkBg hover:bg-slate-50/50 transition-all duration-200 flex flex-col items-center gap-2.5";
+                const iconElement = target.querySelector('i');
+                if (iconElement) iconElement.className = iconElement.className.replace('text-mint', 'text-slate-300');
+            }
+            element.className = "role-btn-active p-4 border border-slate-200/80 bg-white rounded-2xl text-xs font-black text-slate-400 hover:text-darkBg hover:bg-slate-50/50 transition-all duration-200 flex flex-col items-center gap-2.5";
+            const activeIcon = element.querySelector('i');
+            if (activeIcon) {
+                activeIcon.classList.remove('text-slate-300');
+                activeIcon.classList.add('text-mint');
+            }
+        }
+
+        function showAuthError(message) {
+            const el = document.getElementById('auth-error');
+            el.innerText = message;
+            el.classList.remove('hidden');
+        }
+
+        function clearAuthError() {
+            document.getElementById('auth-error').classList.add('hidden');
+        }
+
+        function completeSignIn(email) {
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('userRole', selectedRoleContext);
+            const destination = selectedRoleContext === 'brand' ? 'brand-dashboard.html' : 'dashboard.html';
+            window.location.href = destination;
+        }
+
+        function handleAuthSubmit(event) {
+            event.preventDefault();
+            clearAuthError();
+            const email = document.getElementById('auth-email').value.trim();
+            const password = document.getElementById('auth-password').value;
+
+            if (!email || !password) {
+                showAuthError('Please fill in both fields.');
+                return;
+            }
+            if (password.length < 6) {
+                showAuthError('Password must be at least 6 characters.');
+                return;
+            }
+            completeSignIn(email);
+        }
+
+        // Placeholder for real Google OAuth — wire up an actual OAuth client to make this functional.
+        function handleGoogleAuth() {
+            alert('Google sign-in isn\'t connected yet in this prototype. Use the email form below to continue, or wire up a real OAuth client here.');
+        }
+    </script>
+</body>
+</html>

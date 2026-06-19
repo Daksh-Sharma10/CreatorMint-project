@@ -1,0 +1,711 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CreatorMint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mint: '#00C896',
+                        darkBg: '#0F172A',
+                        amberAccent: '#FBBF24',
+                        lightBg: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .content-section.hidden { display: none; }
+        .sub-tab.hidden { display: none; }
+        .nav-link.active { background-color: #0F172A; color: white; }
+        .nav-link.active i { color: #00C896; }
+        .sub-tab-btn.active { background-color: #0F172A; color: white; }
+        .animate-fade-in { animation: panelFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes panelFadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        body { background-color: #F8FAFC; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #E2E8F0; border-radius: 8px; }
+        ::-webkit-scrollbar-thumb:hover { background: #CBD5E1; }
+    </style>
+</head>
+<body class="bg-lightBg font-sans min-h-screen flex text-slate-900">
+ 
+    <aside class="w-64 bg-white border-r border-slate-200 p-6 flex flex-col shadow-sm">
+        <div class="flex items-center gap-2 mb-10 text-lg font-black">
+            <div class="h-8 w-8 rounded-xl bg-gradient-to-tr from-darkBg to-mint flex items-center justify-center shadow-md shadow-mint/10">
+                <i class="fa-solid fa-seedling text-white text-sm"></i>
+            </div>
+            Creator<span class="text-mint">Mint</span>
+        </div>
+        <nav class="space-y-8">
+            <div>
+                <p class="text-[10px] font-bold text-slate-400 uppercase mb-3 px-2">Core</p>
+                <a href="#" data-section="dashboard-content" onclick="showSection('dashboard-content', this); return false;" class="nav-link active flex items-center gap-3 p-3 bg-slate-900 text-white rounded-xl font-bold text-xs"><i class="fa-solid fa-chart-pie text-mint"></i> Dashboard</a>
+                <a href="#" data-section="profile-content" onclick="showSection('profile-content', this); return false;" class="nav-link flex items-center gap-3 p-3 text-slate-600 hover:bg-slate-100 rounded-xl font-bold text-xs"><i class="fa-solid fa-user"></i> Profile</a>
+                <p class="mt-4 px-2 text-[10px] font-bold text-slate-600">Genre: <span class="text-slate-400">Tech & Lifestyle</span></p>
+            </div>
+            <div>
+                <p class="text-[10px] font-bold text-slate-400 uppercase mb-3 px-2">Distribution</p>
+                <a href="#" data-section="social-content" onclick="showSection('social-content', this); return false;" class="nav-link flex items-center gap-3 p-3 text-slate-600 hover:bg-slate-100 rounded-xl font-bold text-xs"><i class="fa-solid fa-share-nodes"></i> Social Platforms</a>
+                <a href="#" data-section="licensing-content" onclick="showSection('licensing-content', this); return false;" class="nav-link flex items-center gap-3 p-3 text-slate-600 hover:bg-slate-100 rounded-xl font-bold text-xs"><i class="fa-solid fa-file-contract"></i> Content Licensing</a>
+            </div>
+            <div>
+                <p class="text-[10px] font-bold text-slate-400 uppercase mb-3 px-2">Collaborate & Grow</p>
+                <a href="#" data-section="grow-content" onclick="showSection('grow-content', this); return false;" class="nav-link flex items-center gap-3 p-3 text-slate-600 hover:bg-slate-100 rounded-xl font-bold text-xs"><i class="fa-solid fa-users-viewfinder"></i> Grow (NGOs, Mgrs, Peers)</a>
+                <a href="#" data-section="brand-req-content" onclick="showSection('brand-req-content', this); return false;" class="nav-link flex items-center gap-3 p-3 text-slate-600 hover:bg-slate-100 rounded-xl font-bold text-xs"><i class="fa-solid fa-briefcase"></i> Brand Requirements</a>
+                <a href="#" data-section="courses-content" onclick="showSection('courses-content', this); return false;" class="nav-link flex items-center gap-3 p-3 text-slate-600 hover:bg-slate-100 rounded-xl font-bold text-xs"><i class="fa-solid fa-graduation-cap"></i> Courses & Marketing</a>
+            </div>
+            <div>
+                <p class="text-[10px] font-bold text-slate-400 uppercase mb-3 px-2">Subscription</p>
+                <a href="#" data-section="subscription-content" onclick="showSection('subscription-content', this); return false;" class="nav-link flex items-center gap-3 p-3 text-slate-600 hover:bg-slate-100 rounded-xl font-bold text-xs"><i class="fa-solid fa-credit-card"></i> Manage Plan</a>
+                <button onclick="terminateSession()" class="flex items-center gap-3 p-3 mt-4 text-red-600 hover:bg-red-50 rounded-xl font-bold text-xs w-full">
+                    <i class="fa-solid fa-power-off"></i> Terminate Session
+                </button>
+            </div>
+        </nav>
+    </aside>
+ 
+    <main class="flex-grow p-8 space-y-6 overflow-y-auto max-h-screen">
+ 
+        <!-- ===================== DASHBOARD ===================== -->
+        <section id="dashboard-content" class="content-section animate-fade-in">
+            <div class="grid grid-cols-4 gap-6 mb-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow"><p class="text-[10px] font-bold text-slate-400 uppercase">Streak</p><h3 id="stat-current-streak" class="text-3xl font-black">1</h3></div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow"><p class="text-[10px] font-bold text-slate-400 uppercase">Total Posts</p><h3 id="stat-total-posts" class="text-3xl font-black">2</h3></div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow"><p class="text-[10px] font-bold text-slate-400 uppercase">Goodie Points</p><h3 class="text-3xl font-black text-emerald-600">1,250</h3></div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow"><p class="text-[10px] font-bold text-slate-400 uppercase">Plan</p><h3 class="text-lg font-black mt-2">Premium</h3></div>
+            </div>
+            <div class="grid grid-cols-2 gap-6 mb-6">
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="font-black text-sm mb-4">Performance Tree</h3>
+                    <div id="tree-display" class="flex justify-center items-center h-40">
+                        <i id="tree-icon" class="fa-solid fa-seedling text-8xl text-emerald-500"></i>
+                    </div>
+                    <p id="tree-label" class="text-center text-xs font-bold text-slate-400 mt-2">Young Tree</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-black text-sm">List of Brands &amp; Requirements</h3>
+                        <button onclick="showSection('brand-req-content', document.querySelector('[data-section=brand-req-content]'))" class="text-[10px] font-black text-mint hover:underline">View all</button>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-darkBg flex items-center justify-center text-white text-[10px] font-black">NV</div>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-800">Nova Audio</p>
+                                    <p class="text-[10px] text-slate-400">Wants: Mature Tree+</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-black text-emerald-600">₹18,000</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-amberAccent flex items-center justify-center text-white text-[10px] font-black">FB</div>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-800">FitBox</p>
+                                    <p class="text-[10px] text-slate-400">Wants: Young Tree+</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-black text-emerald-600">₹9,500</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-lg bg-mint flex items-center justify-center text-white text-[10px] font-black">LX</div>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-800">Luxe Skincare</p>
+                                    <p class="text-[10px] text-slate-400">Wants: Golden Tree</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-black text-emerald-600">₹42,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- ===================== PROFILE ===================== -->
+        <section id="profile-content" class="content-section hidden">
+            <h1 class="text-xl font-black text-slate-900 mb-8">Your Profile</h1>
+            <div class="bg-white p-8 rounded-2xl border shadow-sm max-w-2xl">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-darkBg to-mint flex items-center justify-center text-white text-xl font-black">DS</div>
+                    <div>
+                        <p class="font-black text-lg">Daksh Sharma</p>
+                        <p class="text-xs text-slate-400 font-bold">Tech &amp; Lifestyle Creator · Premium Plan</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 text-xs">
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                        <p class="text-[10px] font-black text-slate-400 uppercase mb-1">Current Tier</p>
+                        <p class="font-bold">Young Tree</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                        <p class="text-[10px] font-black text-slate-400 uppercase mb-1">Connected Platforms</p>
+                        <p class="font-bold">0 of 4</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- ===================== SOCIAL PLATFORMS (unchanged logic) ===================== -->
+        <section id="social-content" class="content-section hidden">
+            <h1 class="text-xl font-black text-slate-900 mb-8">Social Media Platforms</h1>
+            <div class="grid grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-2xl border shadow-sm text-center">
+                    <i class="fa-brands fa-youtube text-4xl text-red-600 mb-4"></i>
+                    <h4 class="font-bold text-sm mb-4">YouTube</h4>
+                    <button onclick="connectPlatform('YouTube')" class="w-full py-2 bg-slate-900 text-white rounded-lg text-[10px] font-bold">Connect</button>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border shadow-sm text-center">
+                    <i class="fa-brands fa-instagram text-4xl text-pink-600 mb-4"></i>
+                    <h4 class="font-bold text-sm mb-4">Instagram</h4>
+                    <button onclick="connectPlatform('Instagram')" class="w-full py-2 bg-slate-900 text-white rounded-lg text-[10px] font-bold">Connect</button>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border shadow-sm text-center">
+                    <i class="fa-brands fa-snapchat text-4xl text-yellow-400 mb-4"></i>
+                    <h4 class="font-bold text-sm mb-4">Snapchat</h4>
+                    <button onclick="connectPlatform('Snapchat')" class="w-full py-2 bg-slate-900 text-white rounded-lg text-[10px] font-bold">Connect</button>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border shadow-sm text-center">
+                    <i class="fa-brands fa-tiktok text-4xl text-black mb-4"></i>
+                    <h4 class="font-bold text-sm mb-4">TikTok</h4>
+                    <button onclick="connectPlatform('TikTok')" class="w-full py-2 bg-slate-900 text-white rounded-lg text-[10px] font-bold">Connect</button>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- ===================== CONTENT LICENSING ===================== -->
+        <section id="licensing-content" class="content-section hidden">
+            <div class="flex items-center justify-between mb-2">
+                <div>
+                    <h1 class="text-xl font-black text-slate-900">Content Licensing</h1>
+                    <p class="text-xs text-slate-400 font-medium mt-1">License your edited videos, photo packs, or sound design to brands and earn directly — separate from brand deals.</p>
+                </div>
+                <button onclick="openLicenseModal()" class="bg-mint hover:bg-emerald-500 text-white px-5 py-3 rounded-xl text-xs font-bold shadow-sm transition"><i class="fa-solid fa-plus mr-1"></i> List Your Work</button>
+            </div>
+ 
+            <div class="flex gap-2 mt-6 mb-6">
+                <button onclick="showLicenseTab('license-browse', this)" class="sub-tab-btn active px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white">Browse Marketplace</button>
+                <button onclick="showLicenseTab('license-mine', this)" class="sub-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-500 hover:bg-slate-50">My Listings</button>
+            </div>
+ 
+            <!-- Browse: other creators' licensed work -->
+            <div id="license-browse" class="sub-tab">
+                <div id="license-browse-grid" class="grid md:grid-cols-3 gap-6"></div>
+            </div>
+ 
+            <!-- My listings -->
+            <div id="license-mine" class="sub-tab hidden">
+                <div id="license-mine-grid" class="grid md:grid-cols-3 gap-6"></div>
+                <div id="license-mine-empty" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-200">
+                    <i class="fa-solid fa-file-circle-plus text-3xl text-slate-300 mb-3"></i>
+                    <p class="text-sm font-bold text-slate-500">You haven't listed any work yet</p>
+                    <p class="text-xs text-slate-400 mt-1">List a video, photo pack, or sound design for brands to license.</p>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- ===================== GROW ===================== -->
+        <section id="grow-content" class="content-section hidden">
+            <h1 class="text-xl font-black text-slate-900 mb-2">Grow</h1>
+            <p class="text-xs text-slate-400 font-medium mb-6">Partner with NGOs, collaborate with peer creators, and hire experienced social media managers.</p>
+ 
+            <div class="flex gap-2 mb-6">
+                <button onclick="showGrowTab('grow-ngos', this)" class="sub-tab-btn active px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white"><i class="fa-solid fa-hand-holding-heart mr-1"></i> NGOs</button>
+                <button onclick="showGrowTab('grow-peers', this)" class="sub-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-500 hover:bg-slate-50"><i class="fa-solid fa-people-arrows mr-1"></i> Peer Creators</button>
+                <button onclick="showGrowTab('grow-managers', this)" class="sub-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-500 hover:bg-slate-50"><i class="fa-solid fa-user-tie mr-1"></i> Social Media Managers</button>
+            </div>
+ 
+            <!-- NGOs -->
+            <div id="grow-ngos" class="sub-tab">
+                <p class="text-[11px] text-slate-400 mb-4 max-w-2xl">These NGOs have partnered with CreatorMint to get their causes covered by creators like you. They pay a fee to be featured here — when you cover their cause, you help them reach a wider audience and can earn Goodie Points or a partnership fee in return.</p>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+                        <div class="h-28 bg-gradient-to-tr from-emerald-600 to-mint flex items-center justify-center"><i class="fa-solid fa-tree text-white text-3xl"></i></div>
+                        <div class="p-5 flex-grow space-y-2">
+                            <h3 class="font-black text-sm">GreenRoots Foundation</h3>
+                            <p class="text-[11px] text-slate-400">Cause: Reforestation &amp; urban tree planting drives across Tier-2 cities.</p>
+                            <p class="text-[10px] font-bold text-slate-500">Looking for: Lifestyle &amp; vlog creators</p>
+                        </div>
+                        <div class="px-5 pb-5">
+                            <button onclick="applyToNGO('GreenRoots Foundation')" class="w-full py-2 bg-darkBg text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">Cover This Cause</button>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+                        <div class="h-28 bg-gradient-to-tr from-sky-600 to-cyan-400 flex items-center justify-center"><i class="fa-solid fa-droplet text-white text-3xl"></i></div>
+                        <div class="p-5 flex-grow space-y-2">
+                            <h3 class="font-black text-sm">ClearWater Initiative</h3>
+                            <p class="text-[11px] text-slate-400">Cause: Clean drinking water access in rural communities.</p>
+                            <p class="text-[10px] font-bold text-slate-500">Looking for: Documentary &amp; tech creators</p>
+                        </div>
+                        <div class="px-5 pb-5">
+                            <button onclick="applyToNGO('ClearWater Initiative')" class="w-full py-2 bg-darkBg text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">Cover This Cause</button>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+                        <div class="h-28 bg-gradient-to-tr from-amber-500 to-amberAccent flex items-center justify-center"><i class="fa-solid fa-book-open text-white text-3xl"></i></div>
+                        <div class="p-5 flex-grow space-y-2">
+                            <h3 class="font-black text-sm">EduForward Trust</h3>
+                            <p class="text-[11px] text-slate-400">Cause: Digital literacy for first-generation learners.</p>
+                            <p class="text-[10px] font-bold text-slate-500">Looking for: Tech &amp; lifestyle creators</p>
+                        </div>
+                        <div class="px-5 pb-5">
+                            <button onclick="applyToNGO('EduForward Trust')" class="w-full py-2 bg-darkBg text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">Cover This Cause</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- Peer creators -->
+            <div id="grow-peers" class="sub-tab hidden">
+                <p class="text-[11px] text-slate-400 mb-4 max-w-2xl">Creators in your genre (Tech &amp; Lifestyle) open to collaborations — shoutouts, co-created videos, or joint brand pitches.</p>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm text-center">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-darkBg to-mint flex items-center justify-center text-white font-black mb-3">RM</div>
+                        <h3 class="font-black text-sm">Riya Malhotra</h3>
+                        <p class="text-[11px] text-slate-400 mb-1">Tech &amp; Lifestyle · 142K followers</p>
+                        <p class="text-[10px] font-bold text-emerald-600 mb-3">Mature Tree</p>
+                        <button onclick="requestCollab('Riya Malhotra')" class="w-full py-2 bg-slate-900 text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">Request Collab</button>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm text-center">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-darkBg to-mint flex items-center justify-center text-white font-black mb-3">AK</div>
+                        <h3 class="font-black text-sm">Arjun Khanna</h3>
+                        <p class="text-[11px] text-slate-400 mb-1">Tech &amp; Gadgets · 89K followers</p>
+                        <p class="text-[10px] font-bold text-emerald-600 mb-3">Young Tree</p>
+                        <button onclick="requestCollab('Arjun Khanna')" class="w-full py-2 bg-slate-900 text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">Request Collab</button>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm text-center">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-darkBg to-mint flex items-center justify-center text-white font-black mb-3">SN</div>
+                        <h3 class="font-black text-sm">Simran Nair</h3>
+                        <p class="text-[11px] text-slate-400 mb-1">Lifestyle &amp; Productivity · 210K followers</p>
+                        <p class="text-[10px] font-bold text-emerald-600 mb-3">Golden Tree</p>
+                        <button onclick="requestCollab('Simran Nair')" class="w-full py-2 bg-slate-900 text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">Request Collab</button>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- Social media managers -->
+            <div id="grow-managers" class="sub-tab hidden">
+                <p class="text-[11px] text-slate-400 mb-4 max-w-2xl">Experienced managers on the platform, available to help with posting schedules, editing, and growth strategy.</p>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center text-white font-black">PV</div>
+                            <div>
+                                <h3 class="font-black text-sm">Priya Verma</h3>
+                                <p class="text-[10px] text-slate-400 font-bold">4 yrs experience · 12 creators managed</p>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mb-3">Specialty: Content calendars, caption writing, brand outreach.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-black text-emerald-600">₹15,000/mo</span>
+                            <button onclick="contactManager('Priya Verma')" class="px-4 py-2 bg-darkBg text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">Contact</button>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center text-white font-black">KT</div>
+                            <div>
+                                <h3 class="font-black text-sm">Karan Thakur</h3>
+                                <p class="text-[10px] text-slate-400 font-bold">6 yrs experience · 20 creators managed</p>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mb-3">Specialty: Reels editing, analytics, paid promotion strategy.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-black text-emerald-600">₹22,000/mo</span>
+                            <button onclick="contactManager('Karan Thakur')" class="px-4 py-2 bg-darkBg text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">Contact</button>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center text-white font-black">AS</div>
+                            <div>
+                                <h3 class="font-black text-sm">Ananya Sen</h3>
+                                <p class="text-[10px] text-slate-400 font-bold">3 yrs experience · 8 creators managed</p>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mb-3">Specialty: Community management, DM handling, sponsor coordination.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-black text-emerald-600">₹11,000/mo</span>
+                            <button onclick="contactManager('Ananya Sen')" class="px-4 py-2 bg-darkBg text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">Contact</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- ===================== BRAND REQUIREMENTS ===================== -->
+        <section id="brand-req-content" class="content-section hidden">
+            <h1 class="text-xl font-black text-slate-900 mb-2">Brand Requirements</h1>
+            <p class="text-xs text-slate-400 font-medium mb-6">Brands open for collaboration and what they're looking for. Apply if your tree tier and genre match.</p>
+ 
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-darkBg flex items-center justify-center text-white text-xs font-black">NV</div>
+                            <div>
+                                <h3 class="font-black text-sm">Nova Audio</h3>
+                                <p class="text-[10px] text-slate-400 font-bold">Consumer Electronics</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-black text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg">₹18,000/deliverable</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mb-3">Looking for unboxing &amp; review content for their new wireless earbuds line.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-[10px] font-bold bg-slate-100 px-2.5 py-1 rounded-lg">Min Tier: Mature Tree</span>
+                        <span class="text-[10px] font-bold bg-slate-100 px-2.5 py-1 rounded-lg">Genre: Tech</span>
+                        <span class="text-[10px] font-bold bg-slate-100 px-2.5 py-1 rounded-lg">2 deliverables</span>
+                    </div>
+                    <button onclick="applyToBrand('Nova Audio')" class="w-full py-2.5 bg-darkBg text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">Apply</button>
+                </div>
+ 
+                <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-amberAccent flex items-center justify-center text-white text-xs font-black">FB</div>
+                            <div>
+                                <h3 class="font-black text-sm">FitBox</h3>
+                                <p class="text-[10px] text-slate-400 font-bold">Health &amp; Fitness</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-black text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg">₹9,500/deliverable</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mb-3">Monthly subscription box review + Instagram Reel integration.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-[10px] font-bold bg-slate-100 px-2.5 py-1 rounded-lg">Min Tier: Young Tree</span>
+                        <span class="text-[10px] font-bold bg-slate-100 px-2.5 py-1 rounded-lg">Genre: Lifestyle</span>
+                        <span class="text-[10px] font-bold bg-slate-100 px-2.5 py-1 rounded-lg">1 deliverable</span>
+                    </div>
+                    <button onclick="applyToBrand('FitBox')" class="w-full py-2.5 bg-darkBg text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">Apply</button>
+                </div>
+ 
+                <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-mint flex items-center justify-center text-white text-xs font-black">LX</div>
+                            <div>
+                                <h3 class="font-black text-sm">Luxe Skincare</h3>
+                                <p class="text-[10px] text-slate-400 font-bold">Beauty &amp; Personal Care</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-black text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg">₹42,000/campaign</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mb-3">Flagship ambassador campaign — 3-month exclusive content series.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-[10px] font-bold bg-slate-100 px-2.5 py-1 rounded-lg">Min Tier: Golden Tree</span>
+                        <span class="text-[10px] font-bold bg-slate-100 px-2.5 py-1 rounded-lg">Genre: Lifestyle</span>
+                        <span class="text-[10px] font-bold bg-slate-100 px-2.5 py-1 rounded-lg">Exclusive</span>
+                    </div>
+                    <button onclick="applyToBrand('Luxe Skincare')" class="w-full py-2.5 bg-darkBg text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">Apply</button>
+                </div>
+ 
+                <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-slate-700 flex items-center justify-center text-white text-xs font-black">QB</div>
+                            <div>
+                                <h3 class="font-black text-sm">QuickBudget App</h3>
+                                <p class="text-[10px] text-slate-400 font-bold">Fintech</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-black text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg">₹13,000/deliverable</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mb-3">App walkthrough + honest review for a personal finance tracking app.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-[10px] font-bold bg-slate-100 px-2.5 py-1 rounded-lg">Min Tier: Young Tree</span>
+                        <span class="text-[10px] font-bold bg-slate-100 px-2.5 py-1 rounded-lg">Genre: Tech</span>
+                        <span class="text-[10px] font-bold bg-slate-100 px-2.5 py-1 rounded-lg">1 deliverable</span>
+                    </div>
+                    <button onclick="applyToBrand('QuickBudget App')" class="w-full py-2.5 bg-darkBg text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">Apply</button>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- ===================== COURSES & MARKETING ===================== -->
+        <section id="courses-content" class="content-section hidden">
+            <h1 class="text-xl font-black text-slate-900 mb-2">Courses &amp; Marketing</h1>
+            <p class="text-xs text-slate-400 font-medium mb-6">Short courses to sharpen your content and grow faster.</p>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <i class="fa-solid fa-clapperboard text-2xl text-mint mb-3"></i>
+                    <h3 class="font-black text-sm mb-1">Editing for Retention</h3>
+                    <p class="text-[11px] text-slate-400 mb-4">Pacing, hooks, and cuts that keep viewers watching.</p>
+                    <button onclick="enrollCourse('Editing for Retention')" class="w-full py-2 bg-slate-900 text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">Enroll</button>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <i class="fa-solid fa-bullhorn text-2xl text-mint mb-3"></i>
+                    <h3 class="font-black text-sm mb-1">Pitching to Brands</h3>
+                    <p class="text-[11px] text-slate-400 mb-4">Write pitches that get replies and close deals.</p>
+                    <button onclick="enrollCourse('Pitching to Brands')" class="w-full py-2 bg-slate-900 text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">Enroll</button>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <i class="fa-solid fa-chart-line text-2xl text-mint mb-3"></i>
+                    <h3 class="font-black text-sm mb-1">Reading Your Analytics</h3>
+                    <p class="text-[11px] text-slate-400 mb-4">Turn platform data into your next content decision.</p>
+                    <button onclick="enrollCourse('Reading Your Analytics')" class="w-full py-2 bg-slate-900 text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition">Enroll</button>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- ===================== SUBSCRIPTION ===================== -->
+        <section id="subscription-content" class="content-section hidden">
+            <h1 class="text-xl font-black text-slate-900 mb-8">Choose Your Plan</h1>
+            <div class="grid grid-cols-2 gap-6 max-w-2xl">
+                <div class="bg-white p-8 rounded-2xl border shadow-sm text-center">
+                    <h3 class="text-lg font-black mb-2">Lite Subscription</h3>
+                    <p class="text-3xl font-black text-emerald-600 mb-6">₹399<span class="text-sm font-normal text-slate-400">/mo</span></p>
+                    <button onclick="selectPlan('Lite')" class="w-full py-3 bg-slate-900 text-white rounded-xl font-bold text-sm">Select Lite</button>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border-2 border-emerald-500 shadow-sm text-center">
+                    <h3 class="text-lg font-black mb-2">Pro Subscription</h3>
+                    <p class="text-3xl font-black text-emerald-600 mb-6">₹599<span class="text-sm font-normal text-slate-400">/mo</span></p>
+                    <button onclick="selectPlan('Pro')" class="w-full py-3 bg-emerald-600 text-white rounded-xl font-bold text-sm">Select Pro</button>
+                </div>
+            </div>
+        </section>
+    </main>
+ 
+    <!-- ===================== LIST-YOUR-WORK MODAL ===================== -->
+    <div id="license-modal" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-black text-sm">List Work for Licensing</h3>
+                <button onclick="closeLicenseModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-[10px] font-black text-slate-400 uppercase mb-1">Title</label>
+                    <input id="license-form-title" type="text" placeholder="e.g. Desk Setup B-Roll Pack" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-mint">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-black text-slate-400 uppercase mb-1">Type</label>
+                    <select id="license-form-type" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-mint">
+                        <option>Edited Video</option>
+                        <option>B-Roll Footage</option>
+                        <option>Photo Pack</option>
+                        <option>Sound Design</option>
+                        <option>Thumbnail / Graphics</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-black text-slate-400 uppercase mb-1">Price (₹)</label>
+                    <input id="license-form-price" type="number" placeholder="e.g. 2500" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-mint">
+                </div>
+            </div>
+            <button onclick="submitLicenseListing()" class="w-full py-3 bg-mint hover:bg-emerald-500 text-white font-bold text-xs rounded-xl transition">Publish Listing</button>
+        </div>
+    </div>
+ 
+    <script>
+        // ---------- Section / Tab navigation ----------
+        function showSection(sectionId, element) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(sectionId).classList.remove('hidden');
+            document.getElementById(sectionId).classList.add('animate-fade-in');
+ 
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            if (element) element.classList.add('active');
+ 
+            if (sectionId === 'licensing-content') renderLicensingMarket();
+        }
+ 
+        function showLicenseTab(tabId, btn) {
+            document.querySelectorAll('#licensing-content .sub-tab').forEach(t => t.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+            document.querySelectorAll('#licensing-content .sub-tab-btn').forEach(b => {
+                b.classList.remove('active', 'bg-slate-900', 'text-white');
+                b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-500');
+            });
+            btn.classList.add('active', 'bg-slate-900', 'text-white');
+            btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-500');
+        }
+ 
+        function showGrowTab(tabId, btn) {
+            document.querySelectorAll('#grow-content .sub-tab').forEach(t => t.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+            document.querySelectorAll('#grow-content .sub-tab-btn').forEach(b => {
+                b.classList.remove('active', 'bg-slate-900', 'text-white');
+                b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-500');
+            });
+            btn.classList.add('active', 'bg-slate-900', 'text-white');
+            btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-500');
+        }
+ 
+        // ---------- Licensing marketplace data ----------
+        const otherCreatorListings = [
+            { creator: 'Riya Malhotra', title: 'Minimal Desk Setup B-Roll Pack', type: 'B-Roll Footage', price: 2500, img: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=400&auto=format&fit=crop' },
+            { creator: 'Arjun Khanna', title: 'Tech Unboxing Sound Effects Kit', type: 'Sound Design', price: 1200, img: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=400&auto=format&fit=crop' },
+            { creator: 'Simran Nair', title: 'Morning Routine Lifestyle Edit', type: 'Edited Video', price: 4000, img: 'https://images.unsplash.com/photo-1497032205916-ac775f0649ae?q=80&w=400&auto=format&fit=crop' },
+            { creator: 'Karan Thakur', title: 'Vlog Transitions Pack Vol. 2', type: 'B-Roll Footage', price: 1800, img: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=400&auto=format&fit=crop' },
+            { creator: 'Ananya Sen', title: 'Travel Photo Pack — Goa', type: 'Photo Pack', price: 3200, img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=400&auto=format&fit=crop' },
+            { creator: 'Priya Verma', title: 'Clickable Thumbnail Template Set', type: 'Thumbnail / Graphics', price: 900, img: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=400&auto=format&fit=crop' },
+        ];
+ 
+        function getMyListings() {
+            return JSON.parse(localStorage.getItem('myLicenseListings') || '[]');
+        }
+        function saveMyListings(list) {
+            localStorage.setItem('myLicenseListings', JSON.stringify(list));
+        }
+ 
+        function renderLicensingMarket() {
+            const browseGrid = document.getElementById('license-browse-grid');
+            browseGrid.innerHTML = otherCreatorListings.map(item => `
+                <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+                    <div class="w-full h-36 bg-slate-100"><img src="${item.img}" class="w-full h-full object-cover" alt="${item.title}"></div>
+                    <div class="p-5 flex-grow space-y-1.5">
+                        <span class="text-[9px] font-black uppercase text-mint">${item.type}</span>
+                        <h3 class="font-black text-sm text-darkBg">${item.title}</h3>
+                        <p class="text-[11px] text-slate-400">by ${item.creator}</p>
+                    </div>
+                    <div class="px-5 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-sm font-black text-emerald-600">₹${item.price.toLocaleString('en-IN')}</span>
+                        <button onclick="alert('License request sent to ${item.creator} for &quot;${item.title}&quot;.')" class="px-4 py-2 bg-darkBg text-white text-[10px] font-bold rounded-xl hover:bg-slate-800 transition">Request License</button>
+                    </div>
+                </div>
+            `).join('');
+ 
+            const mine = getMyListings();
+            const mineGrid = document.getElementById('license-mine-grid');
+            const mineEmpty = document.getElementById('license-mine-empty');
+            if (mine.length === 0) {
+                mineGrid.innerHTML = '';
+                mineEmpty.classList.remove('hidden');
+            } else {
+                mineEmpty.classList.add('hidden');
+                mineGrid.innerHTML = mine.map((item, idx) => `
+                    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+                        <div class="p-5 flex-grow space-y-1.5">
+                            <span class="text-[9px] font-black uppercase text-mint">${item.type}</span>
+                            <h3 class="font-black text-sm text-darkBg">${item.title}</h3>
+                            <span class="inline-block text-[9px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-lg mt-1">Pending Brand Review</span>
+                        </div>
+                        <div class="px-5 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-sm font-black text-emerald-600">₹${Number(item.price).toLocaleString('en-IN')}</span>
+                            <button onclick="removeMyListing(${idx})" class="px-3 py-2 bg-rose-50 text-rose-600 text-[10px] font-bold rounded-xl hover:bg-rose-100 transition">Remove</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+ 
+        function removeMyListing(idx) {
+            const list = getMyListings();
+            list.splice(idx, 1);
+            saveMyListings(list);
+            renderLicensingMarket();
+        }
+ 
+        function openLicenseModal() { document.getElementById('license-modal').classList.remove('hidden'); }
+        function closeLicenseModal() { document.getElementById('license-modal').classList.add('hidden'); }
+ 
+        function submitLicenseListing() {
+            const title = document.getElementById('license-form-title').value.trim();
+            const type = document.getElementById('license-form-type').value;
+            const price = document.getElementById('license-form-price').value;
+            if (!title || !price) {
+                alert('Please add a title and price before publishing.');
+                return;
+            }
+            const list = getMyListings();
+            list.push({ title, type, price });
+            saveMyListings(list);
+            document.getElementById('license-form-title').value = '';
+            document.getElementById('license-form-price').value = '';
+            closeLicenseModal();
+            renderLicensingMarket();
+            showLicenseTab('license-mine', document.querySelectorAll('#licensing-content .sub-tab-btn')[1]);
+        }
+ 
+        // ---------- Grow actions ----------
+        function applyToNGO(name) {
+            alert(`Your channel has been submitted to cover ${name}'s cause. They'll reach out with content guidelines.`);
+        }
+        function requestCollab(name) {
+            alert(`Collaboration request sent to ${name}.`);
+        }
+        function contactManager(name) {
+            alert(`Your contact details have been shared with ${name}. They'll reach out shortly.`);
+        }
+ 
+        // ---------- Brand requirements ----------
+        function applyToBrand(name) {
+            alert(`Application sent to ${name}. You'll be notified if they move forward.`);
+        }
+ 
+        // ---------- Courses ----------
+        function enrollCourse(name) {
+            alert(`Enrolled in "${name}". Check your email for access details.`);
+        }
+ 
+        // ---------- Subscription ----------
+        function selectPlan(plan) {
+            alert(`${plan} plan selected. Redirecting to payment...`);
+        }
+ 
+        // ---------- Social platforms (existing logic) ----------
+        function connectPlatform(platform) {
+            alert("Connecting to " + platform + "... Please wait 5 seconds.");
+            setTimeout(() => {
+                const totalPostsElement = document.getElementById('stat-total-posts');
+                let newCount = parseInt(totalPostsElement.innerText) + 1;
+                totalPostsElement.innerText = newCount;
+                localStorage.setItem('totalPosts', newCount);
+ 
+                const streakElement = document.getElementById('stat-current-streak');
+                let newStreak = parseInt(streakElement.innerText) + 1;
+                streakElement.innerText = newStreak;
+                localStorage.setItem('currentStreak', newStreak);
+ 
+                updatePerformanceTree();
+                alert(platform + " connected! Progress saved.");
+            }, 5000);
+        }
+ 
+        function terminateSession() {
+            if (confirm("Are you sure you want to terminate this session and reset all progress?")) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+ 
+        function updatePerformanceTree() {
+            const streak = parseInt(document.getElementById('stat-current-streak').innerText);
+            const treeIcon = document.getElementById('tree-icon');
+            const treeLabel = document.getElementById('tree-label');
+            if (streak === 0) { treeIcon.className = "fa-solid fa-seedling text-8xl text-slate-300"; treeLabel.innerText = "No Tree Yet"; }
+            else if (streak < 5) { treeIcon.className = "fa-solid fa-seedling text-8xl text-emerald-500"; treeLabel.innerText = "Young Tree"; }
+            else if (streak < 10) { treeIcon.className = "fa-solid fa-tree-deciduous text-8xl text-emerald-600"; treeLabel.innerText = "Mature Tree"; }
+            else { treeIcon.className = "fa-solid fa-tree text-8xl text-green-700"; treeLabel.innerText = "Golden Tree"; }
+        }
+ 
+        // ---------- Init ----------
+        window.onload = () => {
+            const savedPosts = localStorage.getItem('totalPosts');
+            const savedStreak = localStorage.getItem('currentStreak');
+            if (savedPosts !== null) document.getElementById('stat-total-posts').innerText = savedPosts;
+            if (savedStreak !== null) document.getElementById('stat-current-streak').innerText = savedStreak;
+            updatePerformanceTree();
+            renderLicensingMarket();
+        };
+    </script>
+</body>
+</html>
